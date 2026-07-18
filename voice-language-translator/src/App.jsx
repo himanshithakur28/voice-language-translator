@@ -199,7 +199,7 @@ function App() {
 
 
       <h1>
-        🎤 Voice Language Translator
+        Voice Language Translator
       </h1>
 
 
@@ -259,7 +259,7 @@ function App() {
 
 
         <button onClick={startListening}>
-          🎤 Speak
+           Speak
         </button>
 
 
@@ -331,7 +331,7 @@ function App() {
 
 
         <button onClick={speakTranslation}>
-          🔊 Listen
+          Listen
         </button>
 
 
