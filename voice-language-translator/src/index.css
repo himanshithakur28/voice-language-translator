@@ -1,8 +1,253 @@
-*{
-  box-sizing:border-box;
+body {
+  background: #f1f5f9;
+  font-family: Arial, sans-serif;
 }
 
-body{
-  margin:0;
-  font-family:Arial, sans-serif;
+
+/* Main container */
+
+.container {
+
+  width: 90%;
+
+  max-width: 650px;
+
+  margin: 40px auto;
+
+}
+
+
+/* Heading */
+
+h1 {
+
+  text-align: center;
+
+  color: #1e293b;
+
+  margin-bottom: 25px;
+
+}
+
+
+h2 {
+
+  color: #334155;
+
+  margin-top: 25px;
+
+}
+
+
+
+/* Main card */
+
+.card {
+
+  background: white;
+
+  padding: 30px;
+
+  border-radius: 18px;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+
+}
+
+
+
+/* Labels */
+
+label {
+
+  display: block;
+
+  margin-top: 15px;
+
+  margin-bottom: 8px;
+
+  font-weight: bold;
+
+  color: #334155;
+
+}
+
+
+
+/* Dropdown */
+
+select {
+
+  width: 100%;
+
+  padding: 12px;
+
+  border-radius: 8px;
+
+  border: 1px solid #cbd5e1;
+
+  font-size: 16px;
+
+  background: white;
+
+}
+
+
+
+/* Text area */
+
+textarea {
+
+  width: 100%;
+
+  height: 130px;
+
+  margin-top: 15px;
+
+  padding: 15px;
+
+  resize: none;
+
+  border-radius: 10px;
+
+  border: 1px solid #cbd5e1;
+
+  font-size: 16px;
+
+}
+
+
+
+/* Buttons */
+
+button {
+
+  width: 100%;
+
+  margin-top: 15px;
+
+  padding: 13px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #2563eb;
+
+  color: white;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+}
+
+
+
+button:hover {
+
+  background: #1d4ed8;
+
+}
+
+
+
+/* Translation output */
+
+.result {
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  padding: 20px;
+
+  border-radius: 10px;
+
+  font-size: 20px;
+
+  min-height: 60px;
+
+}
+
+
+
+/* History */
+
+.history {
+
+  margin-top: 15px;
+
+  background: #f8fafc;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  max-height: 250px;
+
+  overflow-y: auto;
+
+}
+
+
+
+.history p {
+
+  font-size: 16px;
+
+  color: #334155;
+
+}
+
+
+
+.history hr {
+
+  border: none;
+
+  border-top: 1px solid #cbd5e1;
+
+  margin: 15px 0;
+
+}
+
+
+
+/* Mobile responsive */
+
+@media(max-width:600px) {
+
+
+  .container {
+
+    width: 95%;
+
+    margin-top: 20px;
+
+  }
+
+
+  .card {
+
+    padding: 20px;
+
+  }
+
+
+  h1 {
+
+    font-size: 24px;
+
+  }
+
+
+  textarea {
+
+    height: 100px;
+
+  }
+
 }
