@@ -10,19 +10,34 @@ function App() {
     "Translation will appear here"
   );
 
-  // Speech recognition language
+  const [history, setHistory] = useState([]);
+
+
+  // Speech Recognition Language
   const [sourceLanguage, setSourceLanguage] = useState("en-US");
 
-  // Translation language
+
+  // Translation Language
   const [targetLanguage, setTargetLanguage] = useState("hi");
 
 
-  // Translation API
+  const speechLanguages = {
+    hi: "hi-IN",
+    en: "en-US",
+    fr: "fr-FR",
+    es: "es-ES"
+  };
+
+
+  // Translation Function
   async function translateText() {
 
-    if (!text) {
+    if (!text.trim()) {
+
       alert("Please enter or speak some text first.");
+
       return;
+
     }
 
 
@@ -40,20 +55,37 @@ function App() {
       );
 
 
-      setTranslated(
-        response.data.responseData.translatedText
-      );
+      const result =
+        response.data.responseData.translatedText;
+
+
+      setTranslated(result);
+
+
+      setHistory([
+        {
+          original: text,
+          translation: result
+        },
+        ...history
+      ]);
 
 
     } catch (error) {
 
-      console.log("Translation error:", error);
+      console.log(
+        "Translation error:",
+        error
+      );
 
-      alert("Translation failed. Please try again.");
+      alert(
+        "Translation failed. Please try again."
+      );
 
     }
 
   }
+
 
 
 
@@ -76,10 +108,13 @@ function App() {
     }
 
 
-    const recognition = new SpeechRecognition();
+    const recognition =
+      new SpeechRecognition();
 
 
-    recognition.lang = sourceLanguage;
+    recognition.lang =
+      sourceLanguage;
+
 
     recognition.continuous = false;
 
@@ -103,7 +138,10 @@ function App() {
 
     recognition.onerror = (error) => {
 
-      console.log("Speech error:", error);
+      console.log(
+        "Speech error:",
+        error
+      );
 
     };
 
@@ -115,17 +153,42 @@ function App() {
   // Text To Speech
   function speakTranslation() {
 
+
+    if (
+      translated === "Translation will appear here"
+    ) {
+
+      alert(
+        "Please translate something first."
+      );
+
+      return;
+
+    }
+
+
     const speech =
-      new SpeechSynthesisUtterance(translated);
+      new SpeechSynthesisUtterance(
+        translated
+      );
 
 
-    speech.lang = targetLanguage;
+    speech.lang =
+      speechLanguages[targetLanguage];
 
 
-    window.speechSynthesis.speak(speech);
+    speech.rate = 1;
+
+    speech.pitch = 1;
+
+
+    window.speechSynthesis.cancel();
+
+    window.speechSynthesis.speak(
+      speech
+    );
 
   }
-
 
 
 
@@ -151,7 +214,7 @@ function App() {
 
         <select
           value={sourceLanguage}
-          onChange={(e) =>
+          onChange={(e)=>
             setSourceLanguage(e.target.value)
           }
         >
@@ -160,19 +223,24 @@ function App() {
             English
           </option>
 
+
           <option value="hi-IN">
             Hindi
           </option>
+
 
           <option value="fr-FR">
             French
           </option>
 
+
           <option value="es-ES">
             Spanish
           </option>
 
+
         </select>
+
 
 
 
@@ -182,7 +250,7 @@ function App() {
 
           value={text}
 
-          onChange={(e) =>
+          onChange={(e)=>
             setText(e.target.value)
           }
 
@@ -197,6 +265,7 @@ function App() {
 
 
 
+
         <label>
           Target Language
         </label>
@@ -207,7 +276,7 @@ function App() {
 
           value={targetLanguage}
 
-          onChange={(e) =>
+          onChange={(e)=>
             setTargetLanguage(e.target.value)
           }
 
@@ -217,17 +286,21 @@ function App() {
             Hindi
           </option>
 
+
           <option value="en">
             English
           </option>
+
 
           <option value="fr">
             French
           </option>
 
+
           <option value="es">
             Spanish
           </option>
+
 
         </select>
 
@@ -260,6 +333,49 @@ function App() {
         <button onClick={speakTranslation}>
           🔊 Listen
         </button>
+
+
+
+
+
+        <h2>
+          History
+        </h2>
+
+
+        <div className="history">
+
+
+          {
+            history.map((item,index)=>(
+
+              <div key={index}>
+
+                <p>
+                  <b>
+                    Input:
+                  </b>{" "}
+                  {item.original}
+                </p>
+
+
+                <p>
+                  <b>
+                    Output:
+                  </b>{" "}
+                  {item.translation}
+                </p>
+
+
+                <hr />
+
+              </div>
+
+            ))
+          }
+
+
+        </div>
 
 
 
